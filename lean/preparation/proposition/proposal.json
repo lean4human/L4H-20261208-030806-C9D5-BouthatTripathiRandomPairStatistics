@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "sample uniformly from all $N^2$ ordered pairs in $S_n^2$",
+      "id": "sample-space",
+      "lean_fragment": "((Finset.univ.filter event).card : ℚ) / (n.factorial : ℚ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j>0$, $L_g(j)$ counts the elements of least positive period $j$ under $\\phi_g$.",
+      "id": "least-period",
+      "lean_fragment": "gcdPeriodInversion (partitionsOfPair g) j = (periodCount (translation g.1 g.2) j : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "replaces each part $\\ell$ by $\\gcd(\\ell,d)$ parts of size $\\ell/\\gcd(\\ell,d)$",
+      "id": "cycle-types",
+      "lean_fragment": "gcdPowerPartition (finPartition g) d = finPartition (g ^ d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is nonnegative and divisible by the period at each positive period, vanishes above $N$, and totals $N$ over positive periods.",
+      "id": "inversion-support",
+      "lean_fragment": "0 ≤ gcdPeriodInversion p j ∧ (j : ℤ) ∣ gcdPeriodInversion p j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every event $E$ on the two outcome vectors",
+      "id": "joint-events",
+      "lean_fragment": "uniformPairMass (fun g => event (jointStatistics g)) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This gives every joint atom and both vector marginals",
+      "id": "joint-and-vector-atoms",
+      "lean_fragment": "uniformPairMass (fun g => jointStatistics g = (a, t)) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The list may repeat periods and may include zero or periods above $N$.",
+      "id": "period-window",
+      "lean_fragment": "(∀ (m : ℕ) (period a : Fin m → ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $0\\le k\\le N$ and $s\\ge 0$",
+      "id": "fixed-size-marginal",
+      "lean_fragment": "(∀ (k : ℕ), k ≤ n.factorial → ∀ t : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the coefficient and partition-binomial formulas agree with the actual fixed-subset count.",
+      "id": "fixed-subset-count",
+      "lean_fragment": "gcdFixedSubsetCount p k =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The partition-pair weights sum to one, as do the masses of the distinct realized joint outcomes.",
+      "id": "normalization",
+      "lean_fragment": "(∑ p : PartitionPair n, partitionPairWeight p) = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a2ef799fa51b5578469d6f99d5894645cc879d2",
+  "reading": {
+    "en": {
+      "contribution": "An exact finite distribution via ordered full cycle partitions, signed period inversion, and invariant-subset counts; arbitrary joint events and both marginals are determined.",
+      "credit": "Bouthat and Tripathi (2025), Problem 1, Theorem 2.1 and Corollary 2.3; full joint law established in TrureTuring at 65cf0e2d1df66bdf789024cdae335d32b34f6b94.",
+      "motivation": "For two-sided multiplication on the symmetric group, the full joint law determines the fluctuations in fixed-subset counts beyond their mean orbit count.",
+      "statement": "For every $n\\ge 0$, determine the joint distribution of the least-positive-period counts $L_g(j)$ for a uniformly random ordered pair $g=(g_1,g_2)\\in S_n^2$. In particular, determine the distribution of $F_k(g)$ for each fixed size $0\\le k\\le n!$.\n\nWith the partition formulas below, establish for every event $E$ on the two outcome vectors that\n$$\n\\Pr\\bigl((A,F)\\in E\\bigr)=\n\\sum_{\\substack{p=(\\lambda,\\nu)\\in\\operatorname{Part}(n)^2\\\\(h(p),f(p))\\in E}}\n\\frac{1}{z_\\lambda z_\\nu}.\n$$\nThis gives every joint atom and both vector marginals, as well as the joint law for any finite list of period queries. The list may repeat periods and may include zero or periods above $N$. In particular, for each $0\\le k\\le N$ and $s\\ge 0$,\n$$\n\\Pr(F_k=s)=\n\\sum_{\\substack{p=(\\lambda,\\nu)\\in\\operatorname{Part}(n)^2\\\\ f_k(p)=s}}\n\\frac{1}{z_\\lambda z_\\nu}.\n$$\nEstablish that the signed table gives the actual least-period counts, is nonnegative and divisible by the period at each positive period, vanishes above $N$, and totals $N$ over positive periods. Show that the coefficient and partition-binomial formulas agree with the actual fixed-subset count. The endpoint counts $F_0$ and $F_N$ are both one. The partition-pair weights sum to one, as do the masses of the distinct realized joint outcomes.",
+      "title": "Bouthat–Tripathi Problem 1 (Random Pair Statistics)"
+    },
+    "zh": {
+      "contribution": "用有序完整循环型分拆、带符号的周期反演及不变子集计数给出精确有限分布，确定所有联合事件与边缘概率。",
+      "credit": "Bouthat 与 Tripathi（2025）提出问题 1，给出定理 2.1 与推论 2.3。完整联合律由 TrureTuring 固定提交 65cf0e2d1df66bdf789024cdae335d32b34f6b94 给出。",
+      "motivation": "对称群上的双边乘法给出不变子集计数的随机分布，联合律刻画其完整波动及轨道数所对应的均值。",
+      "statement": "对每个 $n\\ge 0$，从 $S_n^2$ 中均匀抽取有序对 $g=(g_1,g_2)$，求最短正周期计数 $L_g(j)$ 的联合分布。特别地，对每个固定的大小 $0\\le k\\le n!$，求 $F_k(g)$ 的分布。\n\n用下述分拆公式证明，对两个结果向量上的任意事件 $E$，有\n$$\n\\Pr\\bigl((A,F)\\in E\\bigr)=\n\\sum_{\\substack{p=(\\lambda,\\nu)\\in\\operatorname{Part}(n)^2\\\\(h(p),f(p))\\in E}}\n\\frac{1}{z_\\lambda z_\\nu}.\n$$\n此式给出每个联合点质量、两个向量的边缘律和任意有限周期查询列表的联合律。列表可以重复周期，也可包含零或大于 $N$ 的周期。特别地，对每个 $0\\le k\\le N$ 和 $s\\ge 0$，有\n$$\n\\Pr(F_k=s)=\n\\sum_{\\substack{p=(\\lambda,\\nu)\\in\\operatorname{Part}(n)^2\\\\ f_k(p)=s}}\n\\frac{1}{z_\\lambda z_\\nu}.\n$$\n证明带符号的反演表等于实际的最短周期计数。每个正周期处的计数非负且能被该周期整除，大于 $N$ 时为零，所有正周期计数之和为 $N$。证明系数公式和分拆二项式公式均给出实际的不变子集数。端点 $F_0$ 和 $F_N$ 都为一。分拆对的权重之和为一，所有互异且可实现的联合结果的点质量之和也为一。",
+      "title": "Bouthat–Tripathi 问题 1（随机排列对统计量）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-030806-C9D5-BouthatTripathiRandomPairStatistics",
+  "review_scope": {
+    "boundary_cases": "n=0, j=0, j>n!, empty and full subsets, repeated and empty period queries, unrealizable outcomes, and duplicate partition outcomes are covered.",
+    "correspondence": {
+      "conclusion": "Exact event law for the full vectors, all point masses and marginals, supported periods, and exact fixed-subset coefficient/partition counts with normalization.",
+      "correspondence": "The finite probability formula answers the original joint-distribution question and its fixed-k consequence, with definitions and boundary cases established by the remaining conjuncts. Conditional distributions on positive-mass events follow directly from the event law.",
+      "definitions": "S_n is Equiv.Perm (Fin n); translation g1 g2 is x ↦ g1*x*g2; periodCount counts the actual least positive periods, FixedSizedSubsets counts actual invariant k-subsets. The full cycle partition, exact class weights and integer Möbius inversion are used.",
+      "hypotheses": "n is arbitrary natural, ordered pair uniform over S_n×S_n, 0≤k≤n!, all positive periods included and extended at zero.",
+      "reviewer": "site-review-h1O3cq1zb6ysA3V4K8Xmp2R6F_U0m3MXrQzMbSTQI7k",
+      "scope": "Entire finite Problem 1, including n=0 and all admissible k. The prior paragraph motivates with a Poisson comparison. The other numbered problems concern different conclusions.",
+      "source_statement": "ArXiv:2508.07463v1 §5, Problem 1 (Random Pair Statistics), p.16, with §1.1, (2.2), (2.6), Theorem 2.1 and Corollary 2.3."
+    },
+    "dependencies": "Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and Lean 4.35.0. The fixed candidate uses CyclePartitionPower.gcdPowerPartition_finPartition, gcdPeriodInversion_eq_periodCount, gcdPeriodInversion_spec, and result from upstream commit 65cf0e2d1df66bdf789024cdae335d32b34f6b94, independently compiled.",
+    "domains": "All n∈ℕ, all S_n×S_n ordered pairs, j∈ℕ with the paper period j>0, k∈ℕ with k≤n! for probability and all k for count identities.",
+    "nonvacuity": "The identity pair exists for every n and n! is positive. Every integer partition is realized by a permutation, and the weights normalize to one.",
+    "preparer": "site-publication-3a2ef799fa51b5578469d6f99d5894645cc879d2",
+    "reviewer": "site-review-h1O3cq1zb6ysA3V4K8Xmp2R6F_U0m3MXrQzMbSTQI7k",
+    "source_sha256": "632579fbbfad2bc31cbb34d283a92b299546d308b98c4d20ca8094f35e61ab12",
+    "target_digest": "34ef60fe483e454bafd7086fafc9172e76442f5b6096d7053746cf8672ff4372"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ludovick Bouthat",
+      "Raghavendra Tripathi"
+    ],
+    "locator": "§5, Problem 1 (Random Pair Statistics), printed p. 16; see §2.3, Eq. (2.6), for least periods.",
+    "path": "README.md",
+    "prior_credit": "Bouthat and Tripathi posed Problem 1. Their Theorem 2.1 gives the partition-binomial fixed-subset count for an individual action and Corollary 2.3 uses signed inversion and the conjugacy class weights to compute the mean fixed-subset count. The pinned TrureTuring development proves the full finite joint law and its marginals.",
+    "revision": "3a2ef799fa51b5578469d6f99d5894645cc879d2",
+    "sha256": "632579fbbfad2bc31cbb34d283a92b299546d308b98c4d20ca8094f35e61ab12"
+  },
+  "source_digest": "632579fbbfad2bc31cbb34d283a92b299546d308b98c4d20ca8094f35e61ab12",
+  "sources": {
+    "README.md": {
+      "sha256": "632579fbbfad2bc31cbb34d283a92b299546d308b98c4d20ca8094f35e61ab12"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Coeff\nimport Mathlib.Data.Multiset.Bind\nimport Mathlib.Dynamics.PeriodicPts.Lemmas\nimport Mathlib.GroupTheory.Perm.Centralizer\nimport Mathlib.NumberTheory.ArithmeticFunction.Moebius\n\nopen scoped BigOperators Classical\n\nabbrev BouthatTripathi.PermutationPair (n : ℕ) := Equiv.Perm (Fin n) × Equiv.Perm (Fin n)\nabbrev BouthatTripathi.PartitionPair (n : ℕ) := n.Partition × n.Partition\n\ndef BouthatTripathi.translation {G : Type*} [Group G] (a b : G) : Equiv.Perm G :=\n  (Equiv.mulLeft a).trans (Equiv.mulRight b)\n\ndef BouthatTripathi.finPartition {n : ℕ} (g : Equiv.Perm (Fin n)) : n.Partition where\n  parts := g.partition.parts\n  parts_pos h := g.partition.parts_pos h\n  parts_sum := g.partition.parts_sum.trans (Fintype.card_fin n)\n\ndef BouthatTripathi.partitionsOfPair {n : ℕ} (g : BouthatTripathi.PermutationPair n) :\n    BouthatTripathi.PartitionPair n :=\n  (BouthatTripathi.finPartition g.1, BouthatTripathi.finPartition g.2)\n\nnoncomputable def BouthatTripathi.uniformPairMass {n : ℕ} (event : BouthatTripathi.PermutationPair n → Prop) : ℚ :=\n  ((Finset.univ.filter event).card : ℚ) / (n.factorial : ℚ) ^ 2\n\ndef BouthatTripathi.centralizerFactor {n : ℕ} (p : n.Partition) : ℕ :=\n  let cycles := p.parts.filter (fun j => 2 ≤ j)\n  (n - cycles.sum).factorial * cycles.prod *\n    (∏ j ∈ cycles.toFinset, (cycles.count j).factorial)\n\nnoncomputable def BouthatTripathi.partitionPairWeight {n : ℕ} (p : BouthatTripathi.PartitionPair n) : ℚ :=\n  (1 / (BouthatTripathi.centralizerFactor p.1 : ℚ)) *\n    (1 / (BouthatTripathi.centralizerFactor p.2 : ℚ))\n\ndef BouthatTripathi.gcdCycleParts (d l : ℕ) : Multiset ℕ :=\n  Multiset.replicate (Nat.gcd l d) (l / Nat.gcd l d)\n\nprivate theorem BouthatTripathi.sum_gcdCycleParts (d : ℕ) (s : Multiset ℕ) :\n    (s.bind (BouthatTripathi.gcdCycleParts d)).sum = s.sum := by\n  induction s using Multiset.induction_on with\n  | empty => rfl\n  | cons l s ih =>\n    rw [Multiset.cons_bind, Multiset.sum_add, Multiset.sum_cons, ih]\n    congr 1\n    simpa [BouthatTripathi.gcdCycleParts, Nat.mul_comm] using\n      (Nat.div_mul_cancel (Nat.gcd_dvd_left l d))\n\ndef BouthatTripathi.gcdPowerPartition {n : ℕ} (p : n.Partition) (d : ℕ) : n.Partition where\n  parts := p.parts.bind (BouthatTripathi.gcdCycleParts d)\n  parts_pos := by\n    intro k hk\n    obtain ⟨l, hl, hk⟩ := Multiset.mem_bind.mp hk\n    change k ∈ Multiset.replicate (Nat.gcd l d) (l / Nat.gcd l d) at hk\n    rw [Multiset.eq_of_mem_replicate hk]\n    exact Nat.div_pos (Nat.gcd_le_left d (p.parts_pos hl)) (Nat.gcd_pos_of_pos_left d (p.parts_pos hl))\n  parts_sum := (BouthatTripathi.sum_gcdCycleParts d p.parts).trans p.parts_sum\n\nnoncomputable def BouthatTripathi.periodCount {α : Type*} [Fintype α] (φ : Equiv.Perm α) (j : ℕ) : ℕ :=\n  letI : Fintype {x : α // Function.minimalPeriod (φ : α → α) x = j} := by\n    classical exact inferInstance\n  Fintype.card {x : α // Function.minimalPeriod (φ : α → α) x = j}\n\nabbrev BouthatTripathi.FixedSizedSubsets {α : Type*} (φ : Equiv.Perm α) (k : ℕ) :=\n  {s : Finset α // s.map φ.toEmbedding = s ∧ s.card = k}\n\nabbrev BouthatTripathi.JointOutcome (n : ℕ) :=\n  (Fin n.factorial → ℕ) × (Fin (n.factorial + 1) → ℕ)\n\nnoncomputable def BouthatTripathi.jointStatistics {n : ℕ} (g : BouthatTripathi.PermutationPair n) :\n    BouthatTripathi.JointOutcome n :=\n  let φ := BouthatTripathi.translation g.1 g.2\n  (fun i => BouthatTripathi.periodCount φ (i.val + 1),\n    fun k => Nat.card (BouthatTripathi.FixedSizedSubsets φ k.val))\n\nnoncomputable def BouthatTripathi.gcdFixedCount {n : ℕ} (p : BouthatTripathi.PartitionPair n) (d : ℕ) : ℕ :=\n  let left := BouthatTripathi.gcdPowerPartition p.1 d\n  let right := BouthatTripathi.gcdPowerPartition p.2 d\n  if left = right then BouthatTripathi.centralizerFactor left else 0\n\nnoncomputable def BouthatTripathi.gcdPeriodInversion {n : ℕ} (p : BouthatTripathi.PartitionPair n) (j : ℕ) : ℤ :=\n  ∑ d ∈ j.divisors, ArithmeticFunction.moebius (j / d) * (BouthatTripathi.gcdFixedCount p d : ℤ)\n\nnoncomputable def BouthatTripathi.gcdCycleCount {n : ℕ} (p : BouthatTripathi.PartitionPair n) (j : ℕ) : ℕ :=\n  (BouthatTripathi.gcdPeriodInversion p j).toNat / j\n\nnoncomputable def BouthatTripathi.gcdPeriodVector {n : ℕ} (p : BouthatTripathi.PartitionPair n) (i : Fin n.factorial) : ℕ :=\n  (BouthatTripathi.gcdPeriodInversion p (i.val + 1)).toNat\n\nnoncomputable def BouthatTripathi.gcdFixedSubsetCount {n : ℕ} (p : BouthatTripathi.PartitionPair n) (k : ℕ) : ℕ :=\n  (∏ j ∈ Finset.Icc 1 n.factorial,\n    ((1 : Polynomial ℕ) + Polynomial.X ^ j) ^ BouthatTripathi.gcdCycleCount p j).coeff k\n\nnoncomputable def BouthatTripathi.gcdJointStatistics {n : ℕ} (p : BouthatTripathi.PartitionPair n) :\n    BouthatTripathi.JointOutcome n :=\n  (BouthatTripathi.gcdPeriodVector p, fun k => BouthatTripathi.gcdFixedSubsetCount p k.val)\n\nopen BouthatTripathi\n\n/-- The finite joint law, its marginals and the boundary identities in Bouthat–Tripathi Problem 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (∀ (g : Equiv.Perm (Fin n)) (d : ℕ), 0 < d →\n      gcdPowerPartition (finPartition g) d = finPartition (g ^ d)) ∧\n    (∀ (g : PermutationPair n) (j : ℕ),\n      gcdPeriodInversion (partitionsOfPair g) j = (periodCount (translation g.1 g.2) j : ℤ)) ∧\n    (∀ p : PartitionPair n,\n      (∀ j : ℕ, 0 ≤ gcdPeriodInversion p j ∧ (j : ℤ) ∣ gcdPeriodInversion p j) ∧\n      (∀ j : ℕ, n.factorial < j → gcdPeriodInversion p j = 0) ∧\n      (∑ j ∈ Finset.Icc 1 n.factorial, gcdPeriodInversion p j) = (n.factorial : ℤ)) ∧\n    (∀ event : JointOutcome n → Prop,\n      uniformPairMass (fun g => event (jointStatistics g)) =\n        ∑ p ∈ Finset.univ.filter (fun p => event (gcdJointStatistics p)),\n          partitionPairWeight p) ∧\n    (∀ (a : Fin n.factorial → ℕ) (t : Fin (n.factorial + 1) → ℕ),\n      uniformPairMass (fun g => jointStatistics g = (a, t)) =\n        ∑ p ∈ Finset.univ.filter (fun p =>\n          gcdPeriodVector p = a ∧ (fun k : Fin (n.factorial + 1) =>\n            gcdFixedSubsetCount p k.val) = t),\n          1 / ((centralizerFactor p.1 : ℚ) * (centralizerFactor p.2 : ℚ))) ∧\n    (∀ a : Fin n.factorial → ℕ,\n      uniformPairMass (fun g => (jointStatistics g).1 = a) =\n        ∑ p ∈ Finset.univ.filter (fun p => gcdPeriodVector p = a), partitionPairWeight p) ∧\n    (∀ (m : ℕ) (period a : Fin m → ℕ),\n      uniformPairMass (fun (g : PermutationPair n) =>\n          (fun i => periodCount (translation g.1 g.2) (period i)) = a) =\n        ∑ p ∈ Finset.univ.filter (fun (p : PartitionPair n) =>\n          (fun i => (gcdPeriodInversion p (period i)).toNat) = a),\n          partitionPairWeight p) ∧\n    (∀ t : Fin (n.factorial + 1) → ℕ,\n      uniformPairMass (fun g => (jointStatistics g).2 = t) =\n        ∑ p ∈ Finset.univ.filter (fun (p : PartitionPair n) =>\n          (fun k : Fin (n.factorial + 1) => gcdFixedSubsetCount p k.val) = t),\n          partitionPairWeight p) ∧\n    (∀ (k : ℕ), k ≤ n.factorial → ∀ t : ℕ,\n      uniformPairMass (fun (g : PermutationPair n) =>\n          Nat.card (FixedSizedSubsets (translation g.1 g.2) k) = t) =\n        ∑ p ∈ Finset.univ.filter (fun (p : PartitionPair n) => gcdFixedSubsetCount p k = t),\n          partitionPairWeight p) ∧\n    (∀ (g : PermutationPair n) (j : ℕ), n.factorial < j →\n      periodCount (translation g.1 g.2) j = 0) ∧\n    (∀ (p : PartitionPair n) (k : ℕ),\n      gcdFixedSubsetCount p k =\n        ∑ ρ : Nat.Partition k, ∏ j ∈ Finset.Icc 1 k,\n          (gcdCycleCount p j).choose (ρ.parts.count j)) ∧\n    (∀ (g : PermutationPair n) (k : ℕ),\n      Nat.card (FixedSizedSubsets (translation g.1 g.2) k) =\n        ∑ ρ : Nat.Partition k, ∏ j ∈ Finset.Icc 1 k,\n          (gcdCycleCount (partitionsOfPair g) j).choose (ρ.parts.count j)) ∧\n    (∀ p : PartitionPair n,\n      gcdFixedSubsetCount p 0 = 1 ∧ gcdFixedSubsetCount p n.factorial = 1) ∧\n    (∑ p : PartitionPair n, partitionPairWeight p) = 1 ∧\n    (∑ outcome ∈ (Finset.univ : Finset (PartitionPair n)).image gcdJointStatistics,\n      uniformPairMass (fun g => jointStatistics g = outcome)) = 1\n",
+    "state": "preparing",
+    "target_digest": "34ef60fe483e454bafd7086fafc9172e76442f5b6096d7053746cf8672ff4372"
+  },
+  "target_id": "proposition"
+}
