@@ -24,6 +24,30 @@
           "value": "联合律给出双边乘法下周期计数与不变子集数同时取值的概率，并刻画每种子集大小的不变子集数在抽样中的变化。"
         }
       },
+      "review": {
+        "boundary_cases": "n=0, j=0, j>n!, empty and full subsets, repeated and empty period queries, unrealizable outcomes, and duplicate partition outcomes are covered.",
+        "correspondence": {
+          "conclusion": "Exact event law for the full vectors, all point masses and marginals, supported periods, and exact fixed-subset coefficient/partition counts with normalization.",
+          "correspondence": "The finite probability formula answers the original joint-distribution question and its fixed-k consequence, with definitions and boundary cases established by the remaining conjuncts. Conditional distributions on positive-mass events follow directly from the event law.",
+          "definitions": "S_n is Equiv.Perm (Fin n); translation g1 g2 is x ↦ g1*x*g2; periodCount counts the actual least positive periods, FixedSizedSubsets counts actual invariant k-subsets. The full cycle partition, exact class weights and integer Möbius inversion are used.",
+          "hypotheses": "n is arbitrary natural, ordered pair uniform over S_n×S_n, 0≤k≤n!, all positive periods included and extended at zero.",
+          "reviewer": "site-review-h1O3cq1zb6ysA3V4K8Xmp2R6F_U0m3MXrQzMbSTQI7k",
+          "scope": "Entire finite Problem 1, including n=0 and all admissible k. The prior paragraph motivates with a Poisson comparison. The other numbered problems concern different conclusions.",
+          "source_statement": "ArXiv:2508.07463v1 §5, Problem 1 (Random Pair Statistics), p.16, with §1.1, (2.2), (2.6), Theorem 2.1 and Corollary 2.3."
+        },
+        "dependencies": "Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and Lean 4.35.0. The fixed candidate uses CyclePartitionPower.gcdPowerPartition_finPartition, gcdPeriodInversion_eq_periodCount, gcdPeriodInversion_spec, and result from upstream commit 65cf0e2d1df66bdf789024cdae335d32b34f6b94, independently compiled.",
+        "domains": "All n∈ℕ, all S_n×S_n ordered pairs, j∈ℕ with the paper period j>0, k∈ℕ with k≤n! for probability and all k for count identities.",
+        "evidence": {
+          "audit_sha256": "12e72206b451833944b9b831044275d4a4ffeb011fa9f77f0fc87608d2cfe0f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b2d65ce05fcf96516a841d8f522b6eb64b998eedf7680afdfa226b1fbb7763e1"
+        },
+        "nonvacuity": "The identity pair exists for every n and n! is positive. Every integer partition is realized by a permutation, and the weights normalize to one.",
+        "preparer": "site-publication-3a2ef799fa51b5578469d6f99d5894645cc879d2",
+        "reviewer": "site-review-h1O3cq1zb6ysA3V4K8Xmp2R6F_U0m3MXrQzMbSTQI7k",
+        "source_sha256": "632579fbbfad2bc31cbb34d283a92b299546d308b98c4d20ca8094f35e61ab12",
+        "target_digest": "34ef60fe483e454bafd7086fafc9172e76442f5b6096d7053746cf8672ff4372"
+      },
       "source": {
         "authors": [
           "Ludovick Bouthat",
@@ -35,7 +59,7 @@
         "revision": "3a2ef799fa51b5578469d6f99d5894645cc879d2",
         "sha256": "632579fbbfad2bc31cbb34d283a92b299546d308b98c4d20ca8094f35e61ab12"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "34ef60fe483e454bafd7086fafc9172e76442f5b6096d7053746cf8672ff4372"
     }
   }
