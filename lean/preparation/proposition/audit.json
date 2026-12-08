@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 has one permutation, one pair and denominator 1.",
+      "clause": "sample-space",
+      "conclusion": "The sample is uniform over ordered actual permutations.",
+      "definitions": "Equiv.Perm (Fin n) has n! elements; Pair is its Cartesian square; uniformPairMass is exact rational cardinality divided by (n!)².",
+      "dependencies": "Mathlib finite cardinality, Fintype.card_perm.",
+      "hypotheses": "No restriction on n or on pair cycle types.",
+      "nonvacuity": "Factorial is positive and the pair of identities exists.",
+      "quantifiers": "For every natural n and predicate on actual ordered pairs.",
+      "scope_and_credit": "Paper §1.1 and §5 Problem 1, uniform pair in S_n².",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=0 the divisor sum is empty and a finite permutation has no element of minimal period 0.",
+      "clause": "least-period",
+      "conclusion": "Signed inversion equals the cardinality of actual least-period elements.",
+      "definitions": "translation applies left multiplication then right multiplication, giving g1*x*g2. Function.minimalPeriod counts least positive return times on the finite permutation domain.",
+      "dependencies": "Mathlib minimalPeriod, upstream gcdPeriodInversion_eq_periodCount.",
+      "hypotheses": "Both inputs are permutations of Fin n.",
+      "nonvacuity": "A finite permutation is periodic at every point.",
+      "quantifiers": "All n, actual ordered pairs and natural j.",
+      "scope_and_credit": "Paper (2.2), (2.6) and Corollary 2.3, pp. 4 and 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty partition at n=0 and one-cycles at every n are included.",
+      "clause": "cycle-types",
+      "conclusion": "The partition formula computes actual powered cycle type and z is the exact centralizer cardinality.",
+      "definitions": "The full partition includes one-cycles. Multiset.bind replaces each length l by gcd(l,d) copies of l/gcd(l,d). centralizerFactor uses the omitted one-cycles factor (n - cycles.sum)! times other lengths and multiplicity factorials.",
+      "dependencies": "CyclePartitionPower.gcdPowerPartition_finPartition and centralizer cardinality/fiber results.",
+      "hypotheses": "Only d>0 is required in the power identity.",
+      "nonvacuity": "Every partition of n is realized by some permutation (finPartition_surjective).",
+      "quantifiers": "Every n, permutation g and positive d.",
+      "scope_and_credit": "Paper §2.3 uses full cycle types, powers and z. Problem 5 asks a distinct powered-centralizer bound/formula; the role here is the exact statistic computation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j=0 and j>n! have count zero; n=0 gives exactly one point of period 1.",
+      "clause": "inversion-support",
+      "conclusion": "Nonnegative integral counts, divisibility, support at 1..n!, and total n!; actual counts also vanish above n!.",
+      "definitions": "gcdFixedCount uses equal powered partitions and the corresponding z; integer divisor sum uses the Möbius function. A j-cycle contributes j points.",
+      "dependencies": "gcdPeriodInversion_spec and result support clause.",
+      "hypotheses": "j>0 for period division; zero has value zero.",
+      "nonvacuity": "All partition pairs arise from actual pairs; total n! is positive.",
+      "quantifiers": "Every partition pair, natural j, and every actual pair.",
+      "scope_and_credit": "Paper (2.6) and Corollary 2.3; derived support is needed to represent all periods by the finite vector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The impossible event has zero mass; the universal event has one; conditioning on a null event is undefined in the usual finite probability convention.",
+      "clause": "joint-events",
+      "conclusion": "Exact event probability sums weights over all matching partition pairs, including coincidences. For any events E,C with mass(C)>0, the conditional law is the sum for E∧C divided by the sum for C. Pointwise deterministic counts also identify the distribution conditioned on a realized partition pair.",
+      "definitions": "JointOutcome contains all period counts from 1 through n! and all invariant-subset counts from 0 through n!. The statistic is a function of the realized ordered partition pair. The weight is 1/(z_left z_right).",
+      "dependencies": "Upstream uniformPairMass_gcdJoint and pointwise signed and subset counts; class fiber size n!/z.",
+      "hypotheses": "Uniform actual ordered pair sampling.",
+      "nonvacuity": "There is at least one realized outcome, and the partition weights sum to one.",
+      "quantifiers": "All n and all predicates on JointOutcome n.",
+      "scope_and_credit": "Problem 1 asks the joint distribution, which this event formula determines completely.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All impossible vectors have empty filtered sum; collisions are aggregated.",
+      "clause": "joint-and-vector-atoms",
+      "conclusion": "Explicit reciprocal-product weight for joint atoms plus each full-vector marginal.",
+      "definitions": "Equality of the actual entire pair of vectors is an event. The two vector marginals are obtained by projection.",
+      "dependencies": "result includes joint atom, period vector and subset vector formulas.",
+      "hypotheses": "Any natural-valued vector is allowed, even if unrealizable.",
+      "nonvacuity": "The actual identity pair realizes a valid atom.",
+      "quantifiers": "Every n, a : Fin n.factorial → ℕ, and t : Fin (n.factorial + 1) → ℕ.",
+      "scope_and_credit": "Problem 1 joint distribution; marginal formulas are consequences of the joint law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=0 yields the sure event; j=0 or j>n! contributes a deterministic zero coordinate.",
+      "clause": "period-window",
+      "conclusion": "Joint mass for any finite list of period queries via the matching inversion values.",
+      "definitions": "The function period chooses the actual least-period coordinate for each query, irrespective of order or repetition.",
+      "dependencies": "result period-window clause and period inversion support.",
+      "hypotheses": "No positivity or distinctness restriction on the requested indices.",
+      "nonvacuity": "All finite queries are possible as functions; formula permits conflicting values to give zero mass.",
+      "quantifiers": "Every n,m and every pair of maps period,a : Fin m → ℕ.",
+      "scope_and_credit": "Problem 1 first sentence covers joint laws of arbitrary period selections.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0,n! are included and the count is 1; arbitrary unattained t is allowed.",
+      "clause": "fixed-size-marginal",
+      "conclusion": "Exact mass of every possible fixed-subset count, as a filtered weighted partition-pair sum.",
+      "definitions": "The actual count is Nat.card of Finsets of the permutation group of cardinality k preserved by translation, using s.map = s.",
+      "dependencies": "result fixed-size marginal clause and fixed-subset endpoint clause.",
+      "hypotheses": "Only the paper admissible range 0≤k≤n!.",
+      "nonvacuity": "Empty and full subsets exist; the probability is on all pairs.",
+      "quantifiers": "Every n, natural k≤n!, and natural value t.",
+      "scope_and_credit": "Problem 1 second sentence and §1.1 definition of Ω(n,k).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 gives the empty choice; k>n! gives zero actual cardinality and, since every p is realized, zero formula.",
+      "clause": "fixed-subset-count",
+      "conclusion": "Both proposed formulas coincide for all partition pairs, and the actual Nat.card equals the partition-binomial formula for each sampled pair. Thus the actual count is the polynomial coefficient as well.",
+      "definitions": "A fixed subset is a union of complete cycles. gcdCycleCount is signed period count toNat divided by j. The coefficient of the product (1+X^j)^C_j encodes choosing cycles; Nat.Partition k multiplicities give the binomial product.",
+      "dependencies": "result includes both equalities; Theorem 2.1 provides the combinatorial count, independently proved in the upstream modules.",
+      "hypotheses": "Cycle support and divisibility are proved, so coercion and exact division preserve the counts.",
+      "nonvacuity": "For each p a realizing g exists; the formula includes all subsets of its orbits.",
+      "quantifiers": "All n, partition pairs p, actual pairs g, and all natural k.",
+      "scope_and_credit": "Paper Theorem 2.1 (p. 5), Corollary 2.3 (p. 7), and Problem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 has a singleton sample and one outcome; endpoint counts F0=FN=1.",
+      "clause": "normalization",
+      "conclusion": "Unit total of weights and of actual joint point probabilities.",
+      "definitions": "Finset.univ.image gcdJointStatistics removes duplicate vectors and uniformPairMass counts actual fibers.",
+      "dependencies": "result final three clauses and sum_partitionPairWeight.",
+      "hypotheses": "No distinctness imposed on outputs of distinct partition pairs.",
+      "nonvacuity": "Positive n! and complete finite sample ensure normalization.",
+      "quantifiers": "Every n; each realized joint outcome is counted once.",
+      "scope_and_credit": "Correct probability law required by Problem 1; derived from full partition fiber accounting.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b2d65ce05fcf96516a841d8f522b6eb64b998eedf7680afdfa226b1fbb7763e1",
+  "repository": "lean4human/L4H-20261208-030806-C9D5-BouthatTripathiRandomPairStatistics",
+  "reviewer_operation": "site-review-h1O3cq1zb6ysA3V4K8Xmp2R6F_U0m3MXrQzMbSTQI7k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed original question is arXiv:2508.07463v1 §5 Problem 1, printed p.16, https://arxiv.org/html/2508.07463v1#S5.p2: “Describe the joint distribution of the statistics |T_{g1,g2}(j)| for a uniformly random pair of permutations (g1,g2) ∈ S_n². In particular, determine the distribution of the number of fixed points of the pair (g1,g2) acting on Ω(n,k).” Equation (2.6) defines the least positive periods; §1.1 defines the two-sided action and Ω; Theorem 2.1 gives the invariant-subset count, and Corollary 2.3 gives the signed Möbius inversion and the expectation. The frozen event law gives the full finite joint distribution for every n and the fixed-size distribution for every admissible k, with arbitrary natural count values. The signed inversion is proved for every actual pair, and all partitions are realized. Conditional probabilities for any positive-mass event on the joint outcomes follow by the ratio of the intersection and conditioning event sums. The distribution conditioned on the input partition pair is a point mass at its computed statistics. No limit law is requested in the numbered question; the preceding Poisson comparison motivates it. Both languages are consistent with the frozen target. The separately registered Problem 2 concerns a uniform log-concavity threshold for B_n, and has distinct scope. Problems 3–6 ask rates, expansion, powered z bounds or formulas, and random Young diagram shapes respectively. The powered cycle types are used here for the joint law. Authors receive credit for the question and all source formulas; the fixed later TrureTuring revision 65cf0e2d1df66bdf789024cdae335d32b34f6b94 proves the full law. An independent local Lean 4.35.0 compilation of the actual frozen target and pinned upstream modules verifies wishpool_solution : wishpool_target_prop with only propext, Classical.choice, Quot.sound.",
+  "source_digest": "632579fbbfad2bc31cbb34d283a92b299546d308b98c4d20ca8094f35e61ab12",
+  "target_id": "proposition"
+}
