@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-030806-C9D5-BouthatTripathiRandomPairStatistics",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $n\\ge 0$, determine the joint distribution of the least-positive-period counts $L_g(j)$ for a uniformly random ordered pair $g=(g_1,g_2)\\in S_n^2$. In particular, determine the distribution of $F_k(g)$ for each fixed size $0\\le k\\le n!$.\n\nWith the partition formulas below, establish for every event $E$ on the two outcome vectors that\n$$\n\\Pr\\bigl((A,F)\\in E\\bigr)=\n\\sum_{\\substack{p=(\\lambda,\\nu)\\in\\operatorname{Part}(n)^2\\\\(h(p),f(p))\\in E}}\n\\frac{1}{z_\\lambda z_\\nu}.\n$$\nThis gives every joint atom and both vector marginals, as well as the joint law for any finite list of period queries. The list may repeat periods and may include zero or periods above $N$. In particular, for each $0\\le k\\le N$ and $s\\ge 0$,\n$$\n\\Pr(F_k=s)=\n\\sum_{\\substack{p=(\\lambda,\\nu)\\in\\operatorname{Part}(n)^2\\\\ f_k(p)=s}}\n\\frac{1}{z_\\lambda z_\\nu}.\n$$\nEstablish that the signed table gives the actual least-period counts, is nonnegative and divisible by the period at each positive period, vanishes above $N$, and totals $N$ over positive periods. Show that the coefficient and partition-binomial formulas agree with the actual fixed-subset count. The endpoint counts $F_0$ and $F_N$ are both one. The partition-pair weights sum to one, as do the masses of the distinct realized joint outcomes.",
+          "title": "Bouthat–Tripathi Problem 1 (Random Pair Statistics)",
+          "value": "The joint law gives the probabilities of simultaneous period and invariant-subset counts for two-sided multiplication. It determines how the fixed-subset count varies with the sampled pair at each size."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge 0$，从 $S_n^2$ 中均匀抽取有序对 $g=(g_1,g_2)$，求最短正周期计数 $L_g(j)$ 的联合分布。特别地，对每个固定的大小 $0\\le k\\le n!$，求 $F_k(g)$ 的分布。\n\n用下述分拆公式证明，对两个结果向量上的任意事件 $E$，有\n$$\n\\Pr\\bigl((A,F)\\in E\\bigr)=\n\\sum_{\\substack{p=(\\lambda,\\nu)\\in\\operatorname{Part}(n)^2\\\\(h(p),f(p))\\in E}}\n\\frac{1}{z_\\lambda z_\\nu}.\n$$\n此式给出每个联合点质量、两个向量的边缘律和任意有限周期查询列表的联合律。列表可以重复周期，也可包含零或大于 $N$ 的周期。特别地，对每个 $0\\le k\\le N$ 和 $s\\ge 0$，有\n$$\n\\Pr(F_k=s)=\n\\sum_{\\substack{p=(\\lambda,\\nu)\\in\\operatorname{Part}(n)^2\\\\ f_k(p)=s}}\n\\frac{1}{z_\\lambda z_\\nu}.\n$$\n证明带符号的反演表等于实际的最短周期计数。每个正周期处的计数非负且能被该周期整除，大于 $N$ 时为零，所有正周期计数之和为 $N$。证明系数公式和分拆二项式公式均给出实际的不变子集数。端点 $F_0$ 和 $F_N$ 都为一。分拆对的权重之和为一，所有互异且可实现的联合结果的点质量之和也为一。",
+          "title": "Bouthat–Tripathi 问题 1（随机排列对统计量）",
+          "value": "联合律给出双边乘法下周期计数与不变子集数同时取值的概率，并刻画每种子集大小的不变子集数在抽样中的变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ludovick Bouthat",
+          "Raghavendra Tripathi"
+        ],
+        "locator": "§5, Problem 1 (Random Pair Statistics), printed p. 16; see §2.3, Eq. (2.6), for least periods.",
+        "path": "README.md",
+        "prior_credit": "Bouthat and Tripathi posed Problem 1. Their Theorem 2.1 gives the partition-binomial fixed-subset count for an individual action and Corollary 2.3 uses signed inversion and the conjugacy class weights to compute the mean fixed-subset count. The pinned TrureTuring development proves the full finite joint law and its marginals.",
+        "revision": "3a2ef799fa51b5578469d6f99d5894645cc879d2",
+        "sha256": "632579fbbfad2bc31cbb34d283a92b299546d308b98c4d20ca8094f35e61ab12"
+      },
+      "state": "preparing",
+      "target_digest": "34ef60fe483e454bafd7086fafc9172e76442f5b6096d7053746cf8672ff4372"
+    }
+  }
 }
